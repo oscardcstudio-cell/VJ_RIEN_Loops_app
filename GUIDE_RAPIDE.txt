@@ -1,0 +1,84 @@
+═══════════════════════════════════════════════════════════
+  🎬 GUIDE RAPIDE - Resolume Video Cleanup
+═══════════════════════════════════════════════════════════
+
+📌 UTILISATION EN 3 ÉTAPES:
+
+┌─────────────────────────────────────────────────────────┐
+│ ÉTAPE 1: Lancer le Dashboard                           │
+└─────────────────────────────────────────────────────────┘
+
+Double-clique sur:  start_dashboard.bat
+
+OU en ligne de commande:
+  cd "C:\Users\oscar\Documents\VJ\machine\vj rien apps"
+  python dashboard_server.py
+
+→ Ouvre ton navigateur: http://localhost:8080
+
+
+┌─────────────────────────────────────────────────────────┐
+│ ÉTAPE 2: Créer ta liste de vidéos                      │
+└─────────────────────────────────────────────────────────┘
+
+Dans le dashboard:
+  1. Entre un nom de vidéo (même approximatif)
+  2. Clique sur les suggestions
+  3. Répète pour toutes tes vidéos
+  4. Clique "💾 Exporter"
+
+→ Un fichier .txt sera téléchargé
+
+
+┌─────────────────────────────────────────────────────────┐
+│ ÉTAPE 3: Nettoyer Resolume                             │
+└─────────────────────────────────────────────────────────┘
+
+En ligne de commande:
+  python resolume_cleanup.py
+
+Suis les instructions:
+  1. Donne le chemin du fichier .txt
+  2. Choisis ton fichier .avc
+  3. Confirme avec "yes"
+
+→ C'est fait! Vidéos déplacées + .avc nettoyé
+
+
+═══════════════════════════════════════════════════════════
+  💡 ASTUCES
+═══════════════════════════════════════════════════════════
+
+✓ La recherche tolère les fautes de frappe!
+  "beuaty" trouvera "Beauty motion.mov"
+  "beat 1" trouvera "Beat 001.mov"
+
+✓ Tout est sauvegardé automatiquement:
+  - Backup du .avc: FELIX.avc.backup_20260215_143022
+  - Vidéos déplacées (pas supprimées!): F:\VJ\_removed_videos\
+  - Log détaillé: resolume_cleanup_20260215_143022.log
+
+✓ En cas d'erreur, tous les fichiers originaux restent intacts!
+
+
+═══════════════════════════════════════════════════════════
+  📁 OÙ SONT MES FICHIERS?
+═══════════════════════════════════════════════════════════
+
+Vidéos originales:
+  F:\VJ\videos converties classées par genre\
+
+Vidéos supprimées de Resolume (déplacées ici):
+  F:\VJ\_removed_videos\
+
+Fichiers .avc:
+  C:\Users\oscar\Documents\VJ\Resolume Arena 6\Compositions\
+
+Backups .avc:
+  C:\Users\oscar\Documents\VJ\Resolume Arena 6\Compositions\
+  (même dossier que les .avc, avec extension .backup_TIMESTAMP)
+
+
+═══════════════════════════════════════════════════════════
+
+Questions? Regarde README_VIDEO_CLEANUP.md pour plus de détails!

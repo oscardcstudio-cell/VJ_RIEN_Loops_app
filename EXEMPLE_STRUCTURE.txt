@@ -1,0 +1,156 @@
+═══════════════════════════════════════════════════════════
+  📁 EXEMPLE: PRÉSERVATION DE LA STRUCTURE
+═══════════════════════════════════════════════════════════
+
+🎯 Le système préserve maintenant la structure de tes dossiers!
+
+
+┌─────────────────────────────────────────────────────────┐
+│ AVANT (Version 1.0)                                     │
+└─────────────────────────────────────────────────────────┘
+
+Source:
+F:\VJ\videos converties classées par genre\
+├── animation\
+│   └── Beauty motion.mov
+├── HOUSE LOOPS\
+│   └── action\
+│       └── running.mp4
+├── glitch\
+│   └── datamosh\
+│       └── corrupt_data.mov
+└── psyché\
+    └── fractales\
+        └── mandelbrot.mov
+
+Destination (PLAT):
+F:\VJ\_removed_videos\
+├── Beauty motion.mov
+├── running.mp4
+├── corrupt_data.mov
+└── mandelbrot.mov
+
+❌ Problème: Impossible de savoir d'où viennent les fichiers!
+
+
+┌─────────────────────────────────────────────────────────┐
+│ MAINTENANT (Version 2.0) ✅                             │
+└─────────────────────────────────────────────────────────┘
+
+Source:
+F:\VJ\videos converties classées par genre\
+├── animation\
+│   └── Beauty motion.mov
+├── HOUSE LOOPS\
+│   └── action\
+│       └── running.mp4
+├── glitch\
+│   └── datamosh\
+│       └── corrupt_data.mov
+└── psyché\
+    └── fractales\
+        └── mandelbrot.mov
+
+Destination (STRUCTURE PRÉSERVÉE):
+F:\VJ\_removed_videos\
+├── animation\
+│   └── Beauty motion.mov
+├── HOUSE LOOPS\
+│   └── action\
+│       └── running.mp4
+├── glitch\
+│   └── datamosh\
+│       └── corrupt_data.mov
+└── psyché\
+    └── fractales\
+        └── mandelbrot.mov
+
+✅ Avantages:
+   - Tu sais exactement d'où vient chaque vidéo
+   - Facile de les remettre si besoin
+   - Organisation préservée
+   - Pas de confusion entre fichiers du même nom
+
+
+┌─────────────────────────────────────────────────────────┐
+│ AFFICHAGE PENDANT L'EXÉCUTION                           │
+└─────────────────────────────────────────────────────────┘
+
+📋 Vérification des fichiers:
+══════════════════════════════════════════════════
+
+✅ Trouvés (4/4):
+  ✓ Beauty motion.mov
+    └─ animation\Beauty motion.mov
+
+  ✓ running.mp4
+    └─ HOUSE LOOPS\action\running.mp4
+
+  ✓ corrupt_data.mov
+    └─ glitch\datamosh\corrupt_data.mov
+
+  ✓ mandelbrot.mov
+    └─ psyché\fractales\mandelbrot.mov
+
+══════════════════════════════════════════════════
+
+Moving files...
+  Beauty motion.mov → animation\Beauty motion.mov
+  running.mp4 → HOUSE LOOPS\action\running.mp4
+  corrupt_data.mov → glitch\datamosh\corrupt_data.mov
+  mandelbrot.mov → psyché\fractales\mandelbrot.mov
+
+
+┌─────────────────────────────────────────────────────────┐
+│ SI UN FICHIER N'EST PAS TROUVÉ                          │
+└─────────────────────────────────────────────────────────┘
+
+📋 Vérification des fichiers:
+══════════════════════════════════════════════════
+
+✅ Trouvés (3/5):
+  ✓ Beauty motion.mov
+    └─ animation\Beauty motion.mov
+  ✓ running.mp4
+    └─ HOUSE LOOPS\action\running.mp4
+  ✓ corrupt_data.mov
+    └─ glitch\datamosh\corrupt_data.mov
+
+❌ Non trouvés (2):
+  ✗ fichier_inexistant.mov
+  ✗ autre_video.mp4
+
+⚠️  Attention: Certains fichiers n'ont pas été trouvés!
+Continuer quand même? (yes/no): _
+
+→ Tu peux choisir:
+   - "yes" = Continue avec les fichiers trouvés
+   - "no"  = Annule et vérifie ta liste
+
+
+┌─────────────────────────────────────────────────────────┐
+│ RÉSULTAT FINAL                                          │
+└─────────────────────────────────────────────────────────┘
+
+✓ Cleanup complete!
+Files moved: 3
+Clips removed: 3
+Backup created at: NAME 10.24_03.avc.backup_20260216_153045
+Log saved: resolume_cleanup_20260216_153045.log
+
+Tu peux maintenant:
+1. Vérifier F:\VJ\_removed_videos\ (structure préservée!)
+2. Ouvrir Resolume et charger NAME 10.24_03.avc
+3. Les clips sont supprimés, les vidéos sont sauvegardées!
+4. Si besoin, restaure depuis le backup .avc
+
+
+═══════════════════════════════════════════════════════════
+
+💡 ASTUCE: Pour remettre des vidéos
+
+Si tu veux remettre une vidéo:
+1. Va dans F:\VJ\_removed_videos\
+2. Trouve-la dans sa structure de dossier
+3. Déplace-la vers F:\VJ\videos converties classées par genre\
+4. Elle sera dans le bon dossier automatiquement!

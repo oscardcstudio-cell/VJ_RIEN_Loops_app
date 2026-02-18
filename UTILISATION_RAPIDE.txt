@@ -1,0 +1,102 @@
+═══════════════════════════════════════════════════════════
+  🎬 UTILISATION RAPIDE - Dashboard Resolume
+═══════════════════════════════════════════════════════════
+
+📌 TU AS DÉJÀ UN FICHIER .TXT ?
+
+┌─────────────────────────────────────────────────────────┐
+│ Méthode Simple (si tu as déjà ta liste)                │
+└─────────────────────────────────────────────────────────┘
+
+1. Lance le dashboard:
+   Double-clique: start_dashboard.bat
+
+2. Dans le navigateur (http://localhost:8080):
+   - Clique sur "📂 Importer un fichier .txt"
+   - Choisis ton fichier avec la liste de vidéos
+   - ✅ Toutes les vidéos sont ajoutées!
+
+3. Exporte si besoin:
+   - Clique "💾 Exporter" pour sauvegarder
+
+4. Nettoie Resolume:
+   python resolume_cleanup.py
+   - Fournis le fichier .txt
+   - Appuie sur Enter pour utiliser: NAME 10.24_03.avc
+   - Confirme avec "yes"
+
+
+┌─────────────────────────────────────────────────────────┐
+│ Méthode Dashboard (pour rechercher avec fuzzy)         │
+└─────────────────────────────────────────────────────────┘
+
+1. Lance: start_dashboard.bat
+
+2. Recherche tes vidéos:
+   - Tape un nom approximatif
+   - Clique sur les suggestions
+   - Répète pour toutes tes vidéos
+
+3. Exporte: 💾 Exporter
+
+4. Nettoie: python resolume_cleanup.py
+
+
+┌─────────────────────────────────────────────────────────┐
+│ Méthode Ultra-Rapide (sans dashboard)                  │
+└─────────────────────────────────────────────────────────┘
+
+Si tu as déjà ton fichier .txt avec les noms:
+
+python resolume_cleanup.py
+→ Entre le chemin de ton .txt
+→ Appuie sur Enter (utilise NAME 10.24_03.avc par défaut)
+→ Tape "yes"
+→ Fini!
+
+
+═══════════════════════════════════════════════════════════
+  📁 CHEMINS CONFIGURÉS
+═══════════════════════════════════════════════════════════
+
+Vidéos source:
+  F:\VJ\videos converties classées par genre\
+
+Compositions Resolume:
+  C:\Users\oscar\Documents\Resolume Arena\Compositions\
+
+Fichier .avc par défaut:
+  NAME 10.24_03.avc
+
+Vidéos supprimées (déplacées):
+  F:\VJ\_removed_videos\
+
+
+═══════════════════════════════════════════════════════════
+  💡 EXEMPLE COMPLET
+═══════════════════════════════════════════════════════════
+
+Fichier: mes_videos.txt
+─────────────────────
+video1.mov
+video2.mp4
+video3.mov
+
+Dashboard:
+─────────────────────
+1. start_dashboard.bat
+2. Importer mes_videos.txt
+3. ✅ 3 vidéos ajoutées!
+
+Cleanup:
+─────────────────────
+> python resolume_cleanup.py
+Enter path: mes_videos.txt
+Select .avc [NAME 10.24_03.avc]: [Enter]
+Proceed? yes
+✓ Done!
+
+
+═══════════════════════════════════════════════════════════
+
+Questions? Regarde README_VIDEO_CLEANUP.md

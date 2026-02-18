@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolume Video Finder - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #764ba2;
+        }
+
+        .btn-secondary:hover {
+            background: #643a8b;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-success {
+            background: #27ae60;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .suggestions {
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .suggestion-item {
+            background: #f8f9fa;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .suggestion-item:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .suggestion-item .score {
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .suggestion-item:hover .score {
+            background: #764ba2;
+            color: white;
+        }
+
+        .selected-list {
+            list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .selected-item {
+            background: #f8f9fa;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .selected-item:hover {
+            background: #e8e9ea;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .stats h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stats p {
+            opacity: 0.9;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .verification-results {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .verification-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .verification-found {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .verification-not-found {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+
+        .verification-path {
+            color: #666;
+            font-size: 0.85em;
+            margin-top: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 Resolume Video Finder</h1>
+            <p>Trouve facilement tes vidéos même avec des erreurs de frappe</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Panel de la liste - Full width -->
+            <div class="panel" style="grid-column: 1 / -1; max-width: 1000px; margin: 0 auto;">
+                <h2>📋 Vidéos Sélectionnées</h2>
+
+                <div class="stats">
+                    <h3 id="videoCount">0</h3>
+                    <p>vidéos à supprimer</p>
+                </div>
+
+                <!-- Import file -->
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <label for="fileImport">📂 Importer un fichier .txt:</label>
+                    <input
+                        type="file"
+                        id="fileImport"
+                        accept=".txt"
+                        onchange="importFile(event)"
+                        style="padding: 8px; border: 2px dashed #667eea; background: #f8f9fa;"
+                    >
+                </div>
+
+                <!-- Verify paths button -->
+                <div style="margin-bottom: 15px;">
+                    <button class="btn btn-secondary" onclick="verifyAllPaths()" style="width: 100%;">
+                        🔍 Vérifier les Chemins des Fichiers
+                    </button>
+                </div>
+
+                <!-- Status message at top -->
+                <div id="statusMessage" class="status-message"></div>
+
+                <!-- Verification results -->
+                <div id="verificationResults" style="display: none; margin-bottom: 15px;"></div>
+
+                <ul id="selectedList" class="selected-list">
+                    <li style="text-align: center; color: #999; padding: 40px;">
+                        Aucune vidéo sélectionnée
+                    </li>
+                </ul>
+
+                <div class="actions">
+                    <button class="btn btn-danger" onclick="clearAll()">🗑️ Tout Effacer</button>
+                    <button class="btn btn-secondary" onclick="exportList()">💾 Exporter</button>
+                    <button class="btn btn-success" onclick="launchCleanup()">🚀 Lancer le Nettoyage</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store all video files from the directory
+        let videoDatabase = [];
+        let selectedVideos = new Set();
+
+        // Server configuration
+        const SERVER_URL = 'http://localhost:8080';
+        let serverOnline = false;
+
+        // Load video database on page load
+        window.onload = async function() {
+            await checkServerStatus();
+            if (serverOnline) {
+                await loadVideoDatabase();
+            }
+        };
+
+        // Levenshtein distance for fuzzy matching
+        function levenshteinDistance(str1, str2) {
+            const m = str1.length;
+            const n = str2.length;
+            const dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));
+
+            for (let i = 0; i <= m; i++) dp[i][0] = i;
+            for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    if (str1[i - 1].toLowerCase() === str2[j - 1].toLowerCase()) {
+                        dp[i][j] = dp[i - 1][j - 1];
+                    } else {
+                        dp[i][j] = Math.min(
+                            dp[i - 1][j - 1] + 1,
+                            dp[i][j - 1] + 1,
+                            dp[i - 1][j] + 1
+                        );
+                    }
+                }
+            }
+
+            return dp[m][n];
+        }
+
+        // Calculate similarity score (0-100)
+        function calculateSimilarity(search, filename) {
+            const searchLower = search.toLowerCase();
+            const filenameLower = filename.toLowerCase();
+
+            // Exact match
+            if (filenameLower === searchLower) return 100;
+
+            // Contains exact substring
+            if (filenameLower.includes(searchLower)) return 95;
+
+            // Remove extension for comparison
+            const filenameNoExt = filename.replace(/\.[^/.]+$/, "").toLowerCase();
+            if (filenameNoExt.includes(searchLower)) return 90;
+
+            // Levenshtein distance
+            const distance = levenshteinDistance(search, filename);
+            const maxLen = Math.max(search.length, filename.length);
+            const similarity = ((maxLen - distance) / maxLen) * 85;
+
+            return Math.max(0, similarity);
+        }
+
+        // Check if server is online
+        async function checkServerStatus() {
+            try {
+                const response = await fetch(`${SERVER_URL}/api/status`);
+                const data = await response.json();
+                serverOnline = data.status === 'online';
+
+                if (serverOnline) {
+                    showStatus('success', `✅ Serveur connecté! ${data.cache.count} vidéos en cache`);
+                }
+                return serverOnline;
+            } catch (error) {
+                serverOnline = false;
+                showStatus('error', '❌ Serveur offline. Lance dashboard_server.py d\'abord!');
+                return false;
+            }
+        }
+
+        // Load video database from server
+        async function loadVideoDatabase() {
+            try {
+                showStatus('info', '📊 Chargement de la base de données...');
+                const response = await fetch(`${SERVER_URL}/api/scan`);
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showStatus('success', `✅ ${data.count} vidéos chargées!`);
+                } else {
+                    showStatus('error', `Erreur: ${data.error}`);
+                }
+            } catch (error) {
+                showStatus('error', `Erreur de connexion: ${error.message}`);
+            }
+        }
+
+        // Search for videos
+        function searchVideo() {
+            const searchInput = document.getElementById('searchInput').value.trim();
+
+            if (!searchInput) {
+                showStatus('error', 'Entre un nom de fichier à rechercher');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loadingIndicator').style.display = 'block';
+            document.getElementById('suggestions').innerHTML = '';
+
+            // Simulate search with timeout
+            setTimeout(() => {
+                performSearch(searchInput);
+                document.getElementById('loadingIndicator').style.display = 'none';
+            }, 300);
+        }
+
+        async function performSearch(query) {
+            const suggestionsDiv = document.getElementById('suggestions');
+
+            if (!serverOnline) {
+                suggestionsDiv.innerHTML = `
+                    <div style="padding: 20px; text-align: center; color: #666;">
+                        <p style="margin-bottom: 15px;">🔌 Serveur non connecté</p>
+                        <ol style="text-align: left; display: inline-block;">
+                            <li>Lance le serveur Python (dashboard_server.py)</li>
+                            <li>Le serveur va scanner tes vidéos</li>
+                            <li>La recherche fuzzy sera activée</li>
+                        </ol>
+                        <p style="margin-top: 15px; font-size: 0.9em; color: #999;">
+                            En attendant, tu peux ajouter manuellement:
+                        </p>
+                        <button class="btn" onclick="addManually('${query}')" style="margin-top: 10px;">
+                            ➕ Ajouter "${query}" manuellement
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const response = await fetch(`${SERVER_URL}/api/search?q=${encodeURIComponent(query)}&limit=15`);
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    suggestionsDiv.innerHTML = '';
+
+                    if (data.results.length === 0) {
+                        suggestionsDiv.innerHTML = `
+                            <div style="padding: 20px; text-align: center; color: #666;">
+                                <p>😕 Aucun résultat trouvé pour "${query}"</p>
+                                <button class="btn" onclick="addManually('${query}')" style="margin-top: 10px;">
+                                    ➕ Ajouter "${query}" manuellement quand même
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        data.results.forEach(result => {
+                            addSuggestion(result.filename, result.score);
+                        });
+                        showStatus('success', `Trouvé ${data.results.length} résultats pour "${query}"`);
+                    }
+                } else {
+                    showStatus('error', data.error || 'Erreur de recherche');
+                }
+            } catch (error) {
+                showStatus('error', `Erreur: ${error.message}`);
+                suggestionsDiv.innerHTML = `
+                    <div style="padding: 20px; text-align: center; color: #e74c3c;">
+                        <p>❌ Erreur de connexion au serveur</p>
+                        <button class="btn" onclick="checkServerStatus()" style="margin-top: 10px;">
+                            🔄 Réessayer
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function addManually(filename) {
+            addVideoToList(filename);
+            document.getElementById('searchInput').value = '';
+            document.getElementById('suggestions').innerHTML = '';
+        }
+
+        function addSuggestion(filename, score) {
+            const suggestionsDiv = document.getElementById('suggestions');
+            const item = document.createElement('div');
+            item.className = 'suggestion-item';
+            item.innerHTML = `
+                <span>${filename}</span>
+                <span class="score">${Math.round(score)}%</span>
+            `;
+            item.onclick = () => {
+                addVideoToList(filename);
+                document.getElementById('searchInput').value = '';
+                suggestionsDiv.innerHTML = '';
+                showStatus('success', `"${filename}" ajouté à la liste!`);
+            };
+            suggestionsDiv.appendChild(item);
+        }
+
+        function addVideoToList(filename) {
+            if (selectedVideos.has(filename)) {
+                showStatus('error', 'Cette vidéo est déjà dans la liste!');
+                return;
+            }
+
+            selectedVideos.add(filename);
+            updateSelectedList();
+            showStatus('success', `"${filename}" ajouté!`);
+        }
+
+        function removeVideo(filename) {
+            selectedVideos.delete(filename);
+            updateSelectedList();
+            showStatus('info', `"${filename}" supprimé de la liste`);
+        }
+
+        function updateSelectedList() {
+            const listElement = document.getElementById('selectedList');
+            const countElement = document.getElementById('videoCount');
+
+            countElement.textContent = selectedVideos.size;
+
+            if (selectedVideos.size === 0) {
+                listElement.innerHTML = `
+                    <li style="text-align: center; color: #999; padding: 40px;">
+                        Aucune vidéo sélectionnée
+                    </li>
+                `;
+                return;
+            }
+
+            listElement.innerHTML = '';
+            selectedVideos.forEach(filename => {
+                const li = document.createElement('li');
+                li.className = 'selected-item';
+                li.innerHTML = `
+                    <span>${filename}</span>
+                    <button class="remove-btn" onclick="removeVideo('${filename}')">✖</button>
+                `;
+                listElement.appendChild(li);
+            });
+        }
+
+        function clearAll() {
+            if (selectedVideos.size === 0) {
+                showStatus('info', 'La liste est déjà vide');
+                return;
+            }
+
+            if (confirm(`Supprimer les ${selectedVideos.size} vidéos de la liste?`)) {
+                selectedVideos.clear();
+                updateSelectedList();
+                showStatus('success', 'Liste effacée!');
+            }
+        }
+
+        function importFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result;
+                const lines = content.split('\n').map(line => line.trim()).filter(line => line);
+
+                if (lines.length === 0) {
+                    showStatus('error', 'Le fichier est vide!');
+                    return;
+                }
+
+                // Add all lines to selected videos
+                let added = 0;
+                lines.forEach(filename => {
+                    if (!selectedVideos.has(filename)) {
+                        selectedVideos.add(filename);
+                        added++;
+                    }
+                });
+
+                updateSelectedList();
+                showStatus('success', `✅ ${added} vidéos importées depuis ${file.name}!`);
+
+                // Reset file input
+                event.target.value = '';
+            };
+
+            reader.onerror = function() {
+                showStatus('error', 'Erreur lors de la lecture du fichier!');
+            };
+
+            reader.readAsText(file);
+        }
+
+        async function verifyAllPaths() {
+            if (selectedVideos.size === 0) {
+                showStatus('error', 'Aucune vidéo dans la liste à vérifier!');
+                return;
+            }
+
+            if (!serverOnline) {
+                showStatus('error', 'Serveur offline! Lance dashboard_server.py d\'abord.');
+                return;
+            }
+
+            const resultsDiv = document.getElementById('verificationResults');
+            resultsDiv.innerHTML = '<div class="loading">🔍 Vérification en cours...</div>';
+            resultsDiv.style.display = 'block';
+
+            const results = {
+                found: [],
+                notFound: []
+            };
+
+            // Search for each video with broader search
+            for (const filename of selectedVideos) {
+                try {
+                    const response = await fetch(`${SERVER_URL}/api/search?q=${encodeURIComponent(filename)}&limit=5`);
+                    const data = await response.json();
+
+                    if (data.status === 'success' && data.results.length > 0) {
+                        // Lower threshold - accept score > 50 instead of 90
+                        const result = data.results[0];
+                        if (result.score > 50 || result.filename.toLowerCase() === filename.toLowerCase()) {
+                            results.found.push({
+                                filename: filename,
+                                originalName: filename,
+                                foundName: result.filename,
+                                path: result.path,
+                                score: result.score
+                            });
+                        } else {
+                            // Not found but we have suggestions
+                            results.notFound.push({
+                                filename: filename,
+                                suggestions: data.results.slice(0, 3) // Top 3 suggestions
+                            });
+                        }
+                    } else {
+                        results.notFound.push({
+                            filename: filename,
+                            suggestions: []
+                        });
+                    }
+                } catch (error) {
+                    results.notFound.push({
+                        filename: filename,
+                        suggestions: []
+                    });
+                }
+            }
+
+            // Auto-replace high confidence matches (score > 90%)
+            let autoReplaced = 0;
+            for (const item of results.found) {
+                if (item.originalName !== item.foundName && item.score > 90) {
+                    selectedVideos.delete(item.originalName);
+                    selectedVideos.add(item.foundName);
+                    autoReplaced++;
+                }
+            }
+
+            if (autoReplaced > 0) {
+                updateSelectedList();
+                showStatus('success', `✅ ${autoReplaced} nom(s) remplacé(s) automatiquement (score > 90%)`);
+            }
+
+            // Display results
+            displayVerificationResults(results);
+        }
+
+        function displayVerificationResults(results) {
+            const resultsDiv = document.getElementById('verificationResults');
+
+            let html = '<div class="verification-results">';
+            html += `<h3 style="margin-bottom: 15px; color: #667eea;">📊 Résultats de Vérification</h3>`;
+
+            // Found files
+            if (results.found.length > 0) {
+                html += `<div style="margin-bottom: 20px;">`;
+                html += `<h4 style="color: #28a745;">✅ Trouvés (${results.found.length})</h4>`;
+                results.found.forEach(item => {
+                    const matchInfo = item.originalName !== item.foundName
+                        ? `<div style="font-size: 0.85em; margin-top: 4px; color: #666;">Cherché: "${item.originalName}" → Trouvé: "${item.foundName}"</div>`
+                        : '';
+                    html += `
+                        <div class="verification-item verification-found">
+                            <strong>${item.foundName}</strong> <span style="color: #28a745;">(${Math.round(item.score)}%)</span>
+                            ${matchInfo}
+                            <div class="verification-path">📁 ${item.path}</div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // Not found files with suggestions
+            if (results.notFound.length > 0) {
+                html += `<div>`;
+                html += `<h4 style="color: #dc3545;">❌ Non Trouvés (${results.notFound.length})</h4>`;
+                results.notFound.forEach(item => {
+                    const filename = item.filename || item;
+                    const suggestions = item.suggestions || [];
+
+                    html += `
+                        <div class="verification-item verification-not-found">
+                            <strong>${filename}</strong>
+                    `;
+
+                    if (suggestions.length > 0) {
+                        html += `<div style="margin-top: 10px; padding: 10px; background: #fff3cd; border-radius: 4px;">`;
+                        html += `<div style="font-weight: bold; margin-bottom: 5px;">💡 Suggestions:</div>`;
+                        suggestions.forEach(suggestion => {
+                            html += `
+                                <div style="padding: 5px; margin: 5px 0; background: white; border-radius: 4px; cursor: pointer; border: 1px solid #ddd;"
+                                     onclick="replaceSuggestion('${filename}', '${suggestion.filename.replace(/'/g, "\\'")}')">
+                                    <span style="color: #667eea;">➜</span> ${suggestion.filename} <span style="color: #999;">(${Math.round(suggestion.score)}%)</span>
+                                </div>
+                            `;
+                        });
+                        html += `</div>`;
+                    } else {
+                        html += `<div style="font-size: 0.85em; margin-top: 4px; color: #999;">Aucune suggestion trouvée</div>`;
+                    }
+
+                    html += `</div>`;
+                });
+                html += `</div>`;
+            }
+
+            // Summary
+            const total = results.found.length + results.notFound.length;
+            html += `<div style="margin-top: 15px; padding: 10px; background: #e7f3ff; border-radius: 6px; text-align: center;">`;
+            html += `<strong>Total: ${results.found.length}/${total} fichiers trouvés</strong>`;
+            html += `</div>`;
+
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+
+            // Show status
+            if (results.notFound.length > 0) {
+                showStatus('info', `${results.notFound.length} fichier(s) non trouvé(s). Clique sur les suggestions pour remplacer!`);
+            } else {
+                showStatus('success', `✅ Tous les fichiers sont trouvés!`);
+            }
+        }
+
+        function replaceSuggestion(oldName, newName) {
+            // Remove old name
+            selectedVideos.delete(oldName);
+            // Add new name
+            selectedVideos.add(newName);
+            // Update display
+            updateSelectedList();
+            // Re-verify
+            verifyAllPaths();
+            showStatus('success', `Remplacé "${oldName}" par "${newName}"`);
+        }
+
+        async function launchCleanup() {
+            if (selectedVideos.size === 0) {
+                showStatus('error', 'Aucune vidéo dans la liste!');
+                return;
+            }
+
+            if (!serverOnline) {
+                showStatus('error', 'Serveur offline! Lance dashboard_server.py d\'abord.');
+                return;
+            }
+
+            // Confirm action
+            const confirmed = confirm(
+                `⚠️ ATTENTION ⚠️\n\n` +
+                `Tu es sur le point de:\n` +
+                `- Déplacer ${selectedVideos.size} vidéos vers F:\\VJ\\_removed_videos\\\n` +
+                `- Nettoyer les clips du fichier NAME 10.24_03.avc\n` +
+                `- Structure des dossiers préservée\n` +
+                `- Backup automatique du .avc\n\n` +
+                `Continuer?`
+            );
+
+            if (!confirmed) return;
+
+            // Show loading
+            showStatus('info', '🚀 Nettoyage en cours...');
+
+            try {
+                const response = await fetch(`${SERVER_URL}/api/cleanup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        filenames: Array.from(selectedVideos),
+                        avcFile: 'NAME 10.24_03.avc'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    // Display results
+                    let message = `✅ Nettoyage terminé!\n\n`;
+                    message += `📁 Fichiers déplacés: ${data.moved}/${selectedVideos.size}\n`;
+                    message += `🎛️ Clips supprimés: ${data.clips_removed}\n`;
+                    if (data.not_found.length > 0) {
+                        message += `⚠️ Non trouvés: ${data.not_found.length}\n`;
+                    }
+                    if (data.backup) {
+                        message += `\n💾 Backup: ${data.backup}`;
+                    }
+
+                    alert(message);
+                    showStatus('success', `✅ ${data.moved} fichiers déplacés, ${data.clips_removed} clips supprimés!`);
+
+                    // Show detailed results
+                    const resultsDiv = document.getElementById('verificationResults');
+                    let html = '<div class="verification-results">';
+                    html += `<h3 style="margin-bottom: 15px; color: #28a745;">✅ Nettoyage Terminé</h3>`;
+
+                    html += `<div style="padding: 15px; background: #d4edda; border-radius: 8px; margin-bottom: 15px;">`;
+                    html += `<h4>📊 Résumé:</h4>`;
+                    html += `<p>✅ Fichiers déplacés: ${data.moved}/${selectedVideos.size}</p>`;
+                    html += `<p>🎛️ Clips supprimés: ${data.clips_removed}</p>`;
+                    if (data.not_found.length > 0) {
+                        html += `<p>⚠️ Non trouvés: ${data.not_found.join(', ')}</p>`;
+                    }
+                    html += `</div>`;
+
+                    if (data.files && data.files.length > 0) {
+                        html += `<h4>📁 Fichiers déplacés:</h4>`;
+                        data.files.forEach(file => {
+                            html += `<div class="verification-item verification-found">`;
+                            html += `<strong>${file.filename}</strong>`;
+                            html += `<div class="verification-path">→ ${file.relative_path}</div>`;
+                            html += `</div>`;
+                        });
+                    }
+
+                    html += '</div>';
+                    resultsDiv.innerHTML = html;
+                    resultsDiv.style.display = 'block';
+
+                } else {
+                    showStatus('error', `Erreur: ${data.error}`);
+                    alert(`❌ Erreur: ${data.error}`);
+                }
+
+            } catch (error) {
+                showStatus('error', `Erreur de connexion: ${error.message}`);
+                alert(`❌ Erreur: ${error.message}`);
+            }
+        }
+
+        function exportList() {
+            if (selectedVideos.size === 0) {
+                showStatus('error', 'Aucune vidéo à exporter!');
+                return;
+            }
+
+            const content = Array.from(selectedVideos).join('\n');
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
+            a.href = url;
+            a.download = `videos_to_remove_${timestamp}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showStatus('success', `Liste exportée! (${selectedVideos.size} vidéos)`);
+        }
+
+        function showStatus(type, message) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.className = `status-message status-${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 4000);
+        }
+
+        // Enter key support
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchVideo();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

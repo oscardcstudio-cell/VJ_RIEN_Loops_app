@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Claude
+.claude/
+
+# Temp/backup files
+*.bak
+*.backup*
+*.tmp
+
+# User-specific files
+fichiers non trouves.txt
+liste des loops à enlever.txt

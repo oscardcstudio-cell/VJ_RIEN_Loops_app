@@ -1,0 +1,166 @@
+═══════════════════════════════════════════════════════════
+  🎬 GUIDE DU DASHBOARD - Version Simplifiée
+═══════════════════════════════════════════════════════════
+
+✨ NOUVEAUTÉS:
+
+✅ Interface simplifiée (pas de recherche manuelle)
+✅ Recherche fuzzy plus large (seuil abaissé à 50%)
+✅ Suggestions automatiques pour les fichiers non trouvés
+✅ Remplacement en un clic
+
+
+┌─────────────────────────────────────────────────────────┐
+│ UTILISATION EN 4 ÉTAPES                                 │
+└─────────────────────────────────────────────────────────┘
+
+1️⃣ IMPORTER TON FICHIER
+   - Clique "📂 Importer un fichier .txt"
+   - Choisis: "liste des loops à enlever.txt"
+   - Les 5 noms sont ajoutés
+
+
+2️⃣ VÉRIFIER LES CHEMINS
+   - Clique "🔍 Vérifier les Chemins des Fichiers"
+   - Le système cherche chaque nom dans ta base de vidéos
+
+
+3️⃣ REGARDER LES RÉSULTATS
+
+   ✅ TROUVÉS:
+   gun man (87%)
+   📁 F:\VJ\videos converties classées par genre\films\gun_man.mov
+
+   ❌ NON TROUVÉS avec SUGGESTIONS:
+   suicide
+   💡 Suggestions:
+      ➜ suicide_scene.mov (65%)
+      ➜ Suicide_Squad.mp4 (58%)
+      ➜ suicide_note.mov (52%)
+
+
+4️⃣ REMPLACER LES NOMS
+   - Clique sur une suggestion
+   - Le nom est automatiquement remplacé!
+   - La vérification se relance
+
+
+┌─────────────────────────────────────────────────────────┐
+│ EXEMPLE COMPLET                                         │
+└─────────────────────────────────────────────────────────┘
+
+Fichier d'origine: "liste des loops à enlever.txt"
+──────────────────────────────────────────────────────────
+gun man
+suicide
+christ bad lieutnant
+tape pied
+inquisition nonne
+
+
+Après Import + Vérification:
+──────────────────────────────────────────────────────────
+✅ gun man → gun_man_scene.mov (87%)
+
+❌ suicide
+   💡 Suggestions:
+      ➜ suicide_scene.mov (65%) ← Clique ici
+      ➜ Suicide_Squad.mp4 (58%)
+
+❌ christ bad lieutnant
+   💡 Suggestions:
+      ➜ Bad_Lieutenant.mov (72%) ← Clique ici
+      ➜ Christ_scene.mp4 (45%)
+
+❌ tape pied
+   💡 Suggestions:
+      ➜ tap_feet.mov (55%) ← Clique ici
+      ➜ foot_tapping.mp4 (48%)
+
+❌ inquisition nonne
+   💡 Suggestions:
+      ➜ Inquisition_nun.mov (78%) ← Clique ici
+      ➜ nun_torture.mp4 (54%)
+
+
+Après remplacement des suggestions:
+──────────────────────────────────────────────────────────
+✅ gun_man_scene.mov
+✅ suicide_scene.mov
+✅ Bad_Lieutenant.mov
+✅ tap_feet.mov
+✅ Inquisition_nun.mov
+
+Total: 5/5 fichiers trouvés!
+
+
+┌─────────────────────────────────────────────────────────┐
+│ AMÉLIORATIONS DE LA RECHERCHE                           │
+└─────────────────────────────────────────────────────────┘
+
+🔍 Recherche plus permissive:
+   - Avant: Seuil à 90% (très strict)
+   - Maintenant: Seuil à 50% (tolérant)
+
+💡 Suggestions automatiques:
+   - Top 3 des fichiers les plus similaires
+   - Score de correspondance affiché
+   - Cliquable pour remplacer
+
+⚡ Remplacement instantané:
+   - Un clic = remplacement + re-vérification
+   - Pas besoin de chercher manuellement
+
+
+┌─────────────────────────────────────────────────────────┐
+│ WORKFLOW FINAL                                          │
+└─────────────────────────────────────────────────────────┘
+
+1. Ouvre: http://localhost:8080
+
+2. Importe ton fichier .txt
+
+3. Clique "🔍 Vérifier les Chemins"
+
+4. Pour chaque fichier non trouvé:
+   → Regarde les suggestions
+   → Clique sur la bonne
+   → Répète
+
+5. Quand tout est vert ✅:
+   → Clique "💾 Exporter"
+   → Fichier téléchargé: videos_to_remove_XXXX.txt
+
+6. Lance le cleanup:
+   python resolume_cleanup.py
+   → Utilise le fichier exporté
+   → Appuie sur Enter pour NAME 10.24_03.avc
+   → Confirme avec "yes"
+
+7. Fini! 🎉
+
+
+┌─────────────────────────────────────────────────────────┐
+│ ASTUCES                                                 │
+└─────────────────────────────────────────────────────────┘
+
+💡 Si aucune suggestion ne convient:
+   - Le nom dans ton fichier est trop différent
+   - Vérifie l'orthographe
+   - Essaie un synonyme ou mot-clé différent
+
+💡 Score de correspondance:
+   - 90-100% = Quasi identique
+   - 70-89%  = Très similaire
+   - 50-69%  = Similaire (vérifie que c'est le bon!)
+   - < 50%   = Pas assez similaire (pas proposé)
+
+💡 Relancer la vérification:
+   - Clique à nouveau sur "🔍 Vérifier les Chemins"
+   - Utile après avoir modifié manuellement la liste
+
+
+═══════════════════════════════════════════════════════════
+
+Tout est automatique maintenant! Plus besoin de chercher
+manuellement, le système te propose les bons fichiers! 🚀
