@@ -14,3 +14,20 @@ __pycache__/
 # User-specific files
 fichiers non trouves.txt
 liste des loops à enlever.txt
+
+# Standard
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+venv/
+dist/
+build/
+.cache/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.playwright-mcp/

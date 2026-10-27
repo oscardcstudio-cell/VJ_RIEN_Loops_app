@@ -1,0 +1,16 @@
+# VJ_RIEN_Loops_app
+
+> Outils Python de nettoyage de vidéos et de compositions Resolume Arena 6 (.avc). Dormant.
+
+- [CLAUDE.md](CLAUDE.md): règles et commande de lancement
+- [README.md](README.md): usage
+- [README_VIDEO_CLEANUP.md](README_VIDEO_CLEANUP.md): description détaillée des composants
+- [GUIDE_RAPIDE.txt](GUIDE_RAPIDE.txt): guide en 3 étapes
+
+## Fichiers > 300 lignes
+- video_finder_dashboard.html: interface de recherche floue de vidéos
+- resolume_cleanup.py: déplace les vidéos listées et retire les clips des .avc
+- dashboard_server.py: serveur local (scan des vidéos, API de recherche)
+
+## Gotchas
+- Chemins de dossiers vidéo propres à la machine d'Oscar, à adapter.
